@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Терм Спа — Спа-уход и салон красоты в Пензе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Merriweather:wght@700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container bar-inner">
+      <a href="#top" class="brand">ТЕРМ СПА · ПЕНЗА</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#formats">Форматы отдыха</a>
+        <a href="#visit">Адрес и запись</a>
+        <a href="#legal">Реквизиты</a>
+      </nav>
+      <a href="tel:+79827920584" class="phone">+7 (982) 792-05-84</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-box">
+        <span class="tag">ПЕНЗА · УЛ. КАЛЯЕВА, Д. 7</span>
+        <h1>Термальный отдых, уход за телом и салон красоты</h1>
+        <p class="hero-p">
+          Спокойное пространство в центре Пензы для восстановления сил: индивидуальные и парные СПА-программы, оздоровительный массаж, парикмахерские и косметические услуги.
+        </p>
+        <div class="hero-btns">
+          <a href="#formats" class="btn-cedar">Выбрать формат</a>
+          <a href="#visit" class="btn-slate">Записаться на визит</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats" class="section">
+      <div class="container">
+        <div class="head-flex">
+          <div>
+            <span class="tag">ПРОГРАММЫ И УСЛУГИ</span>
+            <h2>Подберите формат посещения</h2>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="Форматы отдыха">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="solo">Для одного</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="pair">Для двоих</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="beauty">Салон и уход</button>
+          </div>
+        </div>
+
+        <div class="program-grid" id="program-grid"></div>
+      </div>
+    </section>
+
+    <section id="visit" class="section section-alt">
+      <div class="container visit-grid">
+        <div>
+          <span class="tag">АДРЕС И КАРТА</span>
+          <h2>Ждём вас на ул. Каляева, 7</h2>
+          <dl class="dl">
+            <div><dt>Адрес</dt><dd>г. Пенза, ул. Каляева, д. 7</dd></div>
+            <div><dt>Телефоны</dt><dd><a href="tel:+79827920584">+7 (982) 792-05-84</a>, <a href="tel:+79096463434">+7 (909) 646-34-34</a></dd></div>
+            <div><dt>Почта</dt><dd><a href="mailto:plaza625@gmail.com">plaza625@gmail.com</a></dd></div>
+          </dl>
+          <div class="map-frame">
+            <div class="map-skel" id="t-map-skel">Загрузка карты ул. Каляева, 7...</div>
+            <iframe
+              title="Карта Терм Спа Пенза"
+              src="https://yandex.ru/map-widget/v1/?text=%D0%9F%D0%B5%D0%BD%D0%B7%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%B0%D0%BB%D1%8F%D0%B5%D0%B2%D0%B0%2C%207&z=16"
+              loading="lazy"
+              onload="document.getElementById('t-map-skel').style.display='none';">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <span class="tag">ОНЛАЙН-ЗАПИСЬ</span>
+          <h3>Забронировать время</h3>
+          <form id="term-form" novalidate>
+            <label for="t-name">Ваше имя</label>
+            <input id="t-name" type="text" placeholder="Например, Марина" required>
+
+            <label for="t-phone">Телефон</label>
+            <input id="t-phone" type="tel" placeholder="+7 (982) 000-00-00" required>
+
+            <label for="t-program">Выбранная программа</label>
+            <textarea id="t-program" rows="3" placeholder="Нажмите «Выбрать» в списке выше или опишите пожелания" required></textarea>
+
+            <div class="chk">
+              <input type="checkbox" id="t-agree" checked required>
+              <label for="t-agree">Согласен с <button type="button" class="link-btn" data-modal="privacy-modal">политикой данных</button> и <button type="button" class="link-btn" data-modal="offer-modal">условиями записи</button>.</label>
+            </div>
+            <button type="submit" class="btn-cedar full">Подготовить заявку</button>
+          </form>
+
+          <div id="t-res" class="res" hidden>
+            <pre id="t-pre"></pre>
+            <div class="hero-btns">
+              <a id="t-mail" href="#" class="btn-cedar">Отправить на почту</a>
+              <button type="button" id="t-copy" class="btn-slate">Скопировать</button>
+            </div>
+            <p id="t-status" class="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="legal" class="footer">
+    <div class="container foot-flex">
+      <div>
+        <strong>ООО «ТЕРМ СПА»</strong>
+        <p>ИНН 5800013199 · ОГРН 1255800001335 · Директор Игнатик К. В. · г. Пенза, ул. Каляева, д. 7</p>
+      </div>
+      <div class="foot-links">
+        <button type="button" class="link-btn" data-modal="privacy-modal">Политика данных</button>
+        <button type="button" class="link-btn" data-modal="offer-modal">Публичная оферта</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="privacy-modal" class="modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head"><h3>Политика обработки персональных данных</h3><button type="button" class="modal-x" data-close>&times;</button></div>
+      <p>Оператор: ООО «ТЕРМ СПА» (ИНН 5800013199, ОГРН 1255800001335, г. Пенза, ул. Каляева, д. 7).</p>
+      <p>Данные используются исключительно для подтверждения записи на посещение и не передаются третьим лицам.</p>
+    </div>
+  </div>
+
+  <div id="offer-modal" class="modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head"><h3>Публичная оферта и правила записи</h3><button type="button" class="modal-x" data-close>&times;</button></div>
+      <p>Предварительная заявка на сайте подтверждается администратором по телефону +7 (982) 792-05-84.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
